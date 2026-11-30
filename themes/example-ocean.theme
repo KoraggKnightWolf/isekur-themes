@@ -1,0 +1,56 @@
+# example-ocean: a dark blue theme, written as a model for your own. Read docs/template.theme for every key.
+# Colors: #rrggbb, 0-255 (xterm), a name (red, cyan, orange...) or default. Text first, then background, then attributes.
+
+[colors]
+default        = #d8e6f2 #0d1b2a
+topic          = #e0f4ff #15304a
+tabbar         = #8fb3cc #0d1b2a
+tab_server     = #4cc9f0 #0d1b2a bold
+tab_home       = #7ae7c7 #0d1b2a bold
+tab_active     = #0d1b2a #4cc9f0 bold
+tab_data       = #7ae7c7 #0d1b2a
+tab_msg        = #ffffff #0d1b2a bold
+tab_hilight    = #ffb703 #0d1b2a bold
+tab_quiet      = #6b8aa3 #0d1b2a italic
+tab_quiet_act  = #0d1b2a #6b8aa3 bold
+status         = #8fb3cc #15304a
+status_hi      = #e0f4ff #15304a
+status_info    = #e0f4ff #15304a
+status_ok      = #7ae7c7
+status_warn    = #ffb703
+status_high    = #f4a261
+status_crit    = #ef476f bold
+status_bat     = #6b8aa3 #24415c
+input          = #d8e6f2 #0d1b2a
+input_prompt   = #4cc9f0 #0d1b2a bold
+set_key        = #4cc9f0 #0d1b2a bold
+set_value      = #ffb703 #0d1b2a
+timestamp      = #6b8aa3
+separator      = #2c4a63
+nicklist       = #b9d3e6 #0d1b2a
+nicklist_title = #6b8aa3 #0d1b2a italic
+nicklist_border= #2c4a63
+nicklist_op    = #f4a261 #0d1b2a bold
+nicklist_voice = #7ae7c7 #0d1b2a
+msg_self       = #4cc9f0 #0d1b2a bold
+marker         = #ef476f
+hilight        = #ffffff #b5179e bold
+hilight_text   = #ffd6f0 #0d1b2a
+join           = #7ae7c7
+part           = #f4a261
+quit           = #ef476f
+notice         = #ffb703 #0d1b2a bold
+action         = #c3a6ff #0d1b2a italic
+info           = #4cc9f0
+error          = #ef476f #0d1b2a bold
+
+[nicks]
+palette = #4cc9f0 #7ae7c7 #ffb703 #f4a261 #c3a6ff #90e0ef #ffd166 #8ecae6
+
+[layout]
+nicklist       = on
+nicklist_width = 18
+tab_bar_width  = 20
+nick_width     = 12
+separator      = │
+timestamp      = %H:%M

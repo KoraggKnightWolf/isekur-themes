@@ -1,0 +1,77 @@
+# template.theme: every key a theme can set, with what it does. Copy this file to themes/<your-name>.theme
+# and change the values. Lines starting with # are comments; a value may end with a comment after a space and ;
+#
+# [colors] values:  <text> [background] [attributes...]
+#   text and background: #rrggbb, 0-255 (xterm), a name (black red green yellow blue magenta cyan white grey
+#   orange pink purple brightwhite) or default (the terminal's own color). Attributes: bold italic underline reverse dim
+#   Leaving a key out means it takes "default"'s colors, except where the comment says otherwise.
+#   "default" is required.
+
+[colors]
+default         = #d8e6f2 #0d1b2a   ; the text and the background everything else uses
+topic           = #e0f4ff #15304a   ; the topic bar
+tabbar          = #8fb3cc #0d1b2a   ; the tab list
+tab_server      = #4cc9f0 #0d1b2a bold   ; a network's status tab
+tab_home        = #7ae7c7 #0d1b2a bold   ; the console tab
+tab_active      = #0d1b2a #4cc9f0 bold   ; the tab you are on
+tab_data        = #7ae7c7 #0d1b2a   ; a tab with new data (joins, parts...)
+tab_msg         = #ffffff #0d1b2a bold   ; a tab with new messages
+tab_hilight     = #ffb703 #0d1b2a bold   ; a tab with a highlight (your nick, a word you watch)
+tab_quiet       = #6b8aa3 #0d1b2a italic ; a tab you are not on, nothing new
+tab_quiet_act   = #0d1b2a #6b8aa3 bold   ; the same, with the tab's activity marked
+status          = #8fb3cc #15304a   ; the status bar
+status_hi       = #e0f4ff #15304a   ; its highlighted parts
+status_info     = #e0f4ff #15304a   ; /statusbar text
+status_ok       = #7ae7c7           ; /statusbar: cpu and memory low, battery full
+status_warn     = #ffb703           ; /statusbar: cpu and memory past cpu_levels (warn)
+status_high     = #f4a261           ; past the second level (high)
+status_crit     = #ef476f bold      ; past the third level (crit)
+status_bat      = #6b8aa3 #24415c   ; battery: fg the empty bars, bg the body
+input           = #d8e6f2 #0d1b2a   ; what you type
+input_prompt    = #4cc9f0 #0d1b2a bold   ; the prompt before it
+set_key         = #4cc9f0 #0d1b2a bold   ; the names in the settings windows
+set_value       = #ffb703 #0d1b2a   ; their values
+timestamp       = #6b8aa3           ; the time at the start of a line
+separator       = #2c4a63           ; the lines between panels
+nicklist        = #b9d3e6 #0d1b2a   ; the nick list
+nicklist_title  = #6b8aa3 #0d1b2a italic
+nicklist_border = #2c4a63
+nicklist_op     = #f4a261 #0d1b2a bold   ; operators (@)
+nicklist_voice  = #7ae7c7 #0d1b2a   ; voiced (+)
+msg_self        = #4cc9f0 #0d1b2a bold   ; your own messages, and your nick
+marker          = #ef476f           ; the mark above missed messages
+hilight         = #ffffff #b5179e bold   ; a line that mentions you
+hilight_text    = #ffd6f0 #0d1b2a   ; the words that mention you
+# note          = #ffffff #b5179e bold   ; iSekur's own notices (updates, hints); unset: hilight's
+# hilight_line  = #ffd6f0 #0d1b2a   ; webchat only: a highlighted line's background; unset: a faint tint
+join            = #7ae7c7           ; join lines
+part            = #f4a261           ; part lines
+quit            = #ef476f           ; quit lines
+notice          = #ffb703 #0d1b2a bold   ; notices
+action          = #c3a6ff #0d1b2a italic ; /me lines
+info            = #4cc9f0           ; iSekur's information lines
+error           = #ef476f #0d1b2a bold   ; errors
+# event         = #4cc9f0           ; nick, mode and topic lines; unset: info's
+# menu          = #b9d3e6 #0d1b2a   ; menus and dialogs; unset: the nicklist's (terminal), the tab bar's (webchat)
+# menu_border   = #2c4a63           ; their border; unset: separator's
+# menu_sel      = #0d1b2a #4cc9f0 bold   ; their selected row; unset: tab_active's
+# link          = #7aa2f7 default   ; links in the chat and the topic; unset: an accent apart from the text
+# plugin        = #0d1b2a #4cc9f0 bold   ; the plugins' own panels and buttons; unset: tab_active's
+
+[nicks]
+# up to 16 colors; each nick gets one by its name. Leave it out and iSekur uses a default palette.
+# One color means nicks are not colored (mirc-dark does this).
+palette = #4cc9f0 #7ae7c7 #ffb703 #f4a261 #c3a6ff #90e0ef #ffd166 #8ecae6
+
+[layout]
+# nicklist        = on        on | off: the nick list on the right
+# nicklist_width  = 18        columns for the nick list
+# tab_bar_width   = 20        columns for the tab list
+# nick_width      = 12        columns for the nick in the chat (0: no fixed width)
+# separator       = │         the line between the tab list and the chat
+# timestamp       = %H:%M     strftime format for the time; off hides it
+# nick_brackets   = <>        wraps the nick in the chat: <nick>; unset: the bare nick
+# event_marker    = *         marks join, part, nick, mode lines; unset: --> <-- --
+# font            = ui-monospace, monospace   the webchat's font stack
+# window          = mac       dialog window buttons in the webchat: mac | win95; unset: the title on the border
+# mirc_colors     = on        off: mIRC color codes in messages show as plain text

@@ -1,0 +1,9 @@
+[
+  {
+    "name": "example-ocean",
+    "author": "Gerardo Canosa",
+    "description": "A dark navy theme with cyan and mint accents; the model that docs/template.theme explains line by line",
+    "file": "themes/example-ocean.theme",
+    "sha256": "8c96f26608afd4083773647c6e24de0ca52263c2d41d14d2460c2e7991c7e5f6"
+  }
+]
