@@ -1,10 +1,12 @@
 # iSekur themes
 
+**Website: [gcanosa.github.io/isekur-site](https://gcanosa.github.io/isekur-site/)** · **Docs: [the manual](https://gcanosa.github.io/isekur-site/docs.html#themes)**
+
 Community color themes for [iSekur](https://github.com/gcanosa/iSekur), the terminal IRC client with a
 built-in webchat. A theme is one small text file that sets the colors of the terminal and the webchat.
 
-- **iSekur**: <https://github.com/gcanosa/iSekur>
-- **Website and docs**: <https://gcanosa.github.io/isekur-site/>
+- **iSekur** (source, releases): <https://github.com/gcanosa/iSekur>
+- **Website**: <https://gcanosa.github.io/isekur-site/>
 - **Plugins**: <https://github.com/gcanosa/isekur-plugins>
 
 The 46 themes that come with iSekur are not here; they're installed with it. Try them with `/theme`. This
