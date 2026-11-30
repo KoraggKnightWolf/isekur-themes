@@ -2,9 +2,9 @@
 """Checks the themes in themes/ the way iSekur reads them, and keeps index.json and the README table in step.
 
   python3 check.py          check everything (CI runs this; exit 1 on any error)
-  python3 check.py --fix    write each theme's sha256 into index.json and refresh the table in README.md
+  python3 check.py --fix    write each theme's sha256 (and a missing "added" date) into index.json and refresh the table in README.md
 """
-import glob, hashlib, json, os, re, sys
+import datetime, glob, hashlib, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 THEMES = os.path.join(HERE, "themes")
@@ -144,6 +144,26 @@ def check_theme(path):
     return errs, warns
 
 
+def added_on(path):
+    """The day the file entered this repo (its first commit); today for one not committed yet."""
+    log = subprocess.run(["git", "-C", HERE, "log", "--diff-filter=A", "--format=%as", "--", path], capture_output=True, text=True).stdout.split()
+    return log[-1] if log else datetime.date.today().isoformat()
+
+
+def check_entry(e):
+    """The details iSekur's /theme picker shows."""
+    errs = [f"index.json: {f} is empty" for f in ("author", "description") if not e.get(f)]
+    if len(e.get("description", "")) > 140:
+        errs.append("index.json: description over 140 characters")
+    if "github" in e and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", e["github"]):
+        errs.append("index.json: github is a user name, without @ or a link")
+    if len(e.get("contact", "")) > 100:
+        errs.append("index.json: contact over 100 characters")
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", e.get("added", "")):
+        errs.append("index.json: added must be a date, YYYY-MM-DD (python3 check.py --fix fills it)")
+    return errs
+
+
 def load_index():
     with open(os.path.join(HERE, "index.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -162,11 +182,9 @@ def main():
         if entry is None:
             errs.append("not listed in index.json (add an entry)")
         else:
-            for field in ("author", "description"):
-                if not entry.get(field):
-                    errs.append(f"index.json: {field} is empty")
-            if len(entry.get("description", "")) > 140:
-                errs.append("index.json: description over 140 characters")
+            if fix and not entry.get("added"):
+                entry["added"] = added_on(path)
+            errs += check_entry(entry)
             sha = hashlib.sha256(open(path, "rb").read()).hexdigest()
             if entry.get("sha256") != sha:
                 if fix:

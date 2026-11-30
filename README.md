@@ -19,7 +19,7 @@ repo holds the themes people add after that, and the rules for making your own.
 
 ## Themes in this repo
 
-[index.json](index.json) lists every theme here with its author, description and sha256. The table below is
+[index.json](index.json) lists every theme here with its author, description, date and sha256. The table below is
 generated from it.
 
 <!-- themes:start -->
@@ -29,6 +29,15 @@ generated from it.
 <!-- themes:end -->
 
 ## Install a theme
+
+### From iSekur
+
+With iSekur from its git repository (newer than release 0.6), run `/theme` in the terminal or the webchat. The
+themes here are listed under **Available**: move over one to preview it, and press Enter to install it and switch
+to it. A **◆** marks a theme that didn't come with iSekur; Alt+U (or Delete) uninstalls it. A theme file you
+already have under the same name is never overwritten: rename or remove yours first.
+
+### By hand
 
 1. Download the `.theme` file (the link in the table, or the raw file on GitHub) into your theme folder:
 
@@ -135,13 +144,17 @@ Never put code, links or anything else in a theme. It is only colors and layout,
    {
      "name": "your-name",
      "author": "Your Name",
+     "github": "your-github-user",
+     "contact": "you@example.org",
      "description": "One line about the look, 140 characters at most",
      "file": "themes/your-name.theme",
      "sha256": ""
    }
    ```
 
-4. Run `python3 check.py --fix`. It fills in the sha256 and regenerates the table above.
+   iSekur's `/theme` picker shows these. `github` (the user name, no `@`) and `contact` (an email or an
+   `https://` page, public once merged) are optional; leave out the ones you don't want shown.
+4. Run `python3 check.py --fix`. It fills in the sha256 and the `added` date, and regenerates the table above.
 5. Optional: add `screenshots/your-name.png`, a picture of iSekur in your theme (under 300 KB). The table
    shows it when it's there.
 6. Run `python3 check.py` again. It must end with no errors. The same check runs on your pull request.
