@@ -10,7 +10,8 @@ built-in webchat. A theme is one small text file that sets the colors of the ter
 - **Plugins**: <https://github.com/gcanosa/isekur-plugins>
 
 The 46 themes that come with iSekur are not here; they're installed with it. Try them with `/theme`. This
-repo holds the themes people add after that, and the rules for making your own.
+repo holds the themes people add after that, the rules for making your own, and the [screenshots](screenshots)
+iSekur's webchat shows in `/theme`, for those 46 too.
 
 ![iSekur in the Neon theme](https://gcanosa.github.io/isekur-site/img/chat-neon.png)
 ![iSekur in the Dracula theme](https://gcanosa.github.io/isekur-site/img/chat-dracula.png)
