@@ -1,0 +1,84 @@
+# Midnight Commander (mc) theme
+# Each [colors] entry: <fg> [bg] [bold|italic|underline|reverse|dim...]
+# Colors: #rrggbb, 0-255 (xterm), a name (red, cyan, orange...) or "default".
+# #rrggbb is exact on truecolor terminals and mapped to the nearest of 256 otherwise.
+# Cyan: #00aaaa (bar background)
+# Dark Blue: #0000aa (background)
+# Black: #000000 (bar text)
+# White: #ffffff (text)
+# Light Grey: #aaaaaa (alt for text)
+# Dark Green: #008000 (for drawing attention in a good way)
+# Light Green: #00FF00
+# Orange: #FF8000 (for warnings)
+# Red: #FF0000 (for "really bad stuff")
+
+[colors]
+default        = #ffffff #0000aa
+topic          = #ffffff #0000aa
+tabbar         = #000000 #00aaaa
+tab_server     = #000000 #00aaaa bold
+tab_home       = #000000 #00aaaa bold
+tab_active     = #ffffff #0000aa bold
+tab_data       = #ffffff #0000aa
+tab_msg        = #ffffff #0000aa bold
+tab_hilight    = #ffffff #008000 bold
+tab_quiet      = #ffffff #0000aa italic
+tab_quiet_act  = #ffffff #0000aa bold
+status         = #ffffff #0000aa
+status_hi      = #ffffff #0000aa
+# /statusbar: its text, cpu/mem past cpu_levels/mem_levels (warn, high, crit), the
+# battery bars (ok when full) and the battery body (fg: empty bars, bg: the body)
+status_info    = #000000 #00aaaa
+status_ok      = #008000 #00aaaa
+status_warn    = #ff8000 #00aaaa
+status_high    = #ff0000 #00aaaa
+status_crit    = #ff0000 #00aaaa bold
+status_bat     = #00aaaa #ffffff
+input          = #000000 #00aaaa
+input_prompt   = #000000 #00aaaa bold
+set_key        = #000000 #00aaaa bold
+set_value      = #000000 #00aaaa
+timestamp      = #ffffff #0000aa
+separator      = #ffffff #0000aa
+nicklist       = #ffffff #0000aa
+nicklist_title = #ffffff #0000aa italic
+nicklist_border = #ffffff #0000aa
+nicklist_op    = #ffffff #0000aa bold
+nicklist_voice = #ffffff #0000aa
+msg_self       = default default bold
+marker         = #ff0000 #ff0000
+hilight        = #000000 #00aaaa bold
+# note         = #ffffff #c2185b bold    the INFO badge on iSekur's own notices (updates, hints); unset: hilight's
+hilight_text   = #000000 #00aaaa
+join           = #00ff00 #0000aa
+part           = #ff0000 #0000aa
+quit           = #ff0000 #0000aa
+notice         = #FF0000 #0000aa bold
+action         = #c792ea #0000aa italic
+info           = #ff8000 #0000aa
+error          = #ff0000 #00aaaa bold
+# event        = #7dcfff    nick, mode and topic lines; unset: info's
+# hilight_line = #ffd6ec default    webchat only: a highlighted line's background; unset: a faint pink tint
+menu         = #000000 #00aaaa    
+#menus and dialogs; unset: the nicklist's (terminal), the tab bar's (webchat)
+menu_border  = #000000 #00aaaa    
+#their border; unset: separator's
+menu_sel     = #ff8000 #0000aa bold    
+#their selected row; unset: tab_active's
+# link         = #7aa2f7 default    links in the chat and the topic (the one under the pointer is underlined; add underline here for always); unset: an accent apart from the text
+
+[nicks]
+palette = #ff6b6b #ffa94d #ffd43b #a9e34b #69db7c #38d9a9 #3bc9db #4dabf7 #748ffc #9775fa #da77f2 #f783ac
+
+[layout]
+nicklist       = on
+nicklist_width = 18
+tab_bar_width  = 20
+nick_width     = 12
+separator      = │
+timestamp      = %H:%M
+# nick_brackets = <>    wrap the nick in the chat: <nick>; unset: the bare nick
+# event_marker = *    marks join, part, nick, mode... lines; unset: --> <-- --
+# font         = ui-monospace, monospace    the webchat's font stack; unset: ui-monospace and friends
+# window       = mac    dialog window buttons: mac | win95; unset: the title on the border
+# mirc_colors  = on    off: mIRC color codes in messages show as plain text
